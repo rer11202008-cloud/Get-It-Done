@@ -1,0 +1,703 @@
+/* Global imports and reset */
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page layout and background */
+body{
+     font-family: "Jost", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background:url(Icons/top-view-circular-frame-with-supplies.jpg) no-repeat center center/cover;
+}
+
+/* Container centering for the app */
+.container{ 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 0 20px;
+}
+
+/* To-do app card styles */
+.to-doapp{
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 30px;
+    color: #000;
+    border-radius: 20px;
+    box-shadow: 0 0 100px rgba(0,0,0,0.4);
+    border: 3px solid rgba(0,0,0,1);
+    backdrop-filter: blur(10px); 
+}
+
+/* Empty image placeholder shown when no tasks exist */
+.empty-image {
+    width: 100px;   /* Adjust width as needed */
+    height: auto;   /* Maintain aspect ratio */
+    display: block;
+    margin: 20px auto 0 auto; /* Optional: center and add spacing */
+}
+
+/* Stats container (progress + numbers) */
+.to-doapp h1{
+    font-size: 2rem;
+}
+
+.stat-container {
+   padding: 15px 20px;
+   border-radius: 10px;
+   border: 2px solid #000;
+   display: flex;
+   align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Progress bar container and fill */
+.details {
+    width: 100%;
+}
+
+.details h3 {
+   color: #000;
+}
+
+#progressbar {
+    width: 100%;
+    height: 15px;
+    background: rgb(100, 216, 255);
+    border-radius: 10px;
+    position: relative;
+    margin-top: 15px;
+}
+
+#progress {
+    height: 100%;
+    background: rgb(20, 196, 255);
+    border-radius: 20px;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* Circular numbers display */
+#numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid #000;
+    font-weight: bold;
+    background: rgb(100, 216, 255);
+    font-size: 1.5rem;
+}
+
+/* Input area for adding tasks */
+.input-area{
+    display: flex;
+   justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.input-area input{
+    flex: 1;
+    padding: 10px 17px;
+    font-size: 1.1rem;
+    border: none;
+    outline: 2px solid #000; /* Add this line for a blue outline */
+    border-radius: 22px;
+    background: rgb(100, 216, 255);
+    color: #000;
+}
+
+/* Input placeholder color */
+.input-area input::placeholder{
+    color: #000;
+}
+
+/* Add button styles */
+.input-area button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    padding:10px 10px;
+    border-radius: 50%;
+    color: #000;
+    font-size: 1.1rem;
+    background: rgb(100, 216, 255);
+    border: 2px solid #000;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Hover states */
+.input-area button:hover{
+    background: rgb(20, 196, 255);
+    transform: scale(1.1);
+}
+
+/* Tasks container and list item styles */
+.todos-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#task-list{
+    width: 100%;
+}
+
+#task-list li{
+   display: flex;
+   align-items: center;
+    justify-content: space-between;
+    background: rgb(100, 216, 255);
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-color: #000;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    color: #000;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+#task-list li:hover{
+   box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Custom styled round checkboxes */
+.task-checkbox {
+    min-width: 20px;
+    height: 20px;
+    border: 2px solid rgba(0,0,0,1);
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    margin-right: 10px;
+}
+
+.task-checkbox:checked {
+    background: rgb(20, 196, 255);
+    transform: scale(1.1);
+}
+
+.task-checkbox:checked::before {
+    content: '✔';
+    color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+/* Task text layout and buttons */
+#task-list li span{
+    flex: 1;
+    margin: 10px;
+    word-wrap: break-word;
+}
+
+.task-buttons {
+    display: flex;
+    gap: 10px;
+    margin-right: auto;
+}
+
+.task-buttons button {
+    background: rgb(100, 216, 255);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    color: #000;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.task-buttons button:hover {
+    transform: scale(1.2);
+}
+
+.task-buttons .edit-btn:hover {
+    background: rgb(255, 253, 208);
+}
+
+.task-buttons .delete-btn:hover {
+    background: rgb(255, 179, 186);
+}
+
+/* Navbar visual style */
+.navbar {
+    width: 100%;
+    background: rgb(100, 216, 255);
+    border-bottom: 2px solid #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+}
+
+.nav-links li a:hover {
+    color: #002cbbff;
+}
+
+.container {
+    margin-top: 70px; /* Add space for navbar */
+}
+
+/* Modal Styles: overlay and movable/resizable modal content */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: rgba(0,0,0,0.45);
+}
+
+/* Make modal-content absolute so it can be moved and resized.
+   Default centered; when moved we remove transform via JS. */
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 0; /* header/body handle manage spacing */
+    border: 2px solid #000;
+    border-radius: 10px;
+    width: auto;           /* allow content-specific sizing */
+    max-width: 700px;      /* don't grow beyond this on large screens */
+    padding: 0;            /* keep header/body spacing unchanged for history modal */
+
+    /* Added: ensure child backgrounds are clipped to the rounded corners */
+    overflow: hidden;
+}
+
+.modal-content.small-modal {
+    width: 90%;
+    max-width: 380px;
+    padding: 25px 25px 30px 25px;
+
+    /* Match task box: bright cyan glass */
+    background: rgba(141, 212, 236, 0.93);
+    backdrop-filter: blur(10px);
+
+    /* Match borders like the task card */
+    border: 3px solid #000;
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.35);
+}
+
+/* Title styling */
+.modal-content.small-modal h2 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+/* Inputs match task input */
+.modal-content.small-modal input {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: 1.1rem;
+    border-radius: 22px;
+    border: 2px solid #000;
+    background: rgb(100, 216, 255);
+    color: #000;
+    outline: none;
+}
+
+.modal-content.small-modal input::placeholder {
+    color: #000;
+    opacity: 0.7;
+}
+
+/* Button matches + button and progress style */
+.modal-content.small-modal button[type="submit"] {
+    width: 100%;
+    padding: 12px 20px;
+    color: #000;
+    background: rgb(165, 217, 235);
+    border: 3px solid #000;
+    border-radius: 999px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal-content.small-modal button[type="submit"]:hover {
+    background: rgb(0, 150, 220);
+    transform: scale(1.05);
+}
+
+/* Close (X) button — clean and matching */
+#close-register,
+#close-login {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+    background: none;
+    border: none;
+}
+
+
+/* header (drag handle) */
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: rgb(20, 196, 255);
+    cursor: grab;
+    user-select: none;
+    gap: 12px;
+    border-bottom: 3px solid #000;
+    font-weight: 800;
+    font-size: 1.25rem;
+
+    /* Added: make header corners match the modal's top corners */
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+}
+
+.modal-header:active { cursor: grabbing; }
+
+.modal-body {
+    padding: 16px;
+    overflow: auto;
+    background: transparent;
+    color: #000;
+}
+
+/* Auth form inside modal */
+.modal-content.small-modal h2,
+.modal-content.small-modal h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #000;
+}
+
+.modal-body form{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-content.small-modal input[type="email"],
+.modal-content.small-modal input[type="password"],
+.modal-content.small-modal input[type="text"]{
+    width: 100%;
+    padding: 10px 18px;
+    font-size: 1rem;
+    border-radius: 22px; /* pill-shaped to match task inputs */
+    border: 2px solid rgba(0,0,0,1);
+    background: rgb(100, 216, 255);
+    color: #000;
+    outline: none;
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* When multiple inputs are placed inline (email + password), keep them balanced */
+.modal-content.small-modal input[type="email"],
+.modal-content.small-modal input[type="password"]{
+    max-width: calc(50% - 8px);
+}
+
+.modal-body input::placeholder{ color: rgba(0,0,0,0.6); }
+
+.auth-actions{
+    display:flex;
+    flex-direction: column;    /* stack the pills vertically */
+    gap:28px;                  /* vertical spacing between pills */
+    align-items: stretch;      /* make each pill fill the modal width */
+    justify-content: center;
+}
+
+.auth-actions .left-side{ 
+    display:flex; gap:16px; align-items:center; /* slightly larger gap for left-side items */
+}
+
+/* ensure individual auth buttons expand to full width when stacked */
+.auth-actions button{
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgb(20, 196, 255);
+    border: 2px solid #000;
+    color: #000;
+    font-weight:700;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* Primary auth submit buttons: pill-shaped */
+.modal-content.small-modal .auth-actions .primary,
+.modal-content.small-modal button[type="submit"]{
+    padding: 12px 20px;
+    border-radius: 999px; /* pill */
+    background: rgb(20, 196, 255);
+    border: 3px solid rgba(0,0,0,1);
+    color: #000;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;           /* full width for stacked pills */
+    box-sizing: border-box;
+}
+
+/* small secondary submit (if inline) — keep a tiny margin to separate */
+.modal-content.small-modal .auth-actions .primary + .secondary{ 
+    margin-left: 0; /* no inline margin needed when stacked */
+}
+
+/* Responsive: stack inputs on narrow screens and keep buttons visible */
+@media (max-width: 480px){
+    .modal-content.small-modal input[type="email"],
+    .modal-content.small-modal input[type="password"]{
+        max-width: 100%;
+    }
+
+    .modal-content.small-modal .auth-actions{
+        /* already stacked by default; slightly reduce gap on very small screens */
+        gap: 18px;
+    }
+
+    .modal-content.small-modal .auth-actions .primary,
+    .modal-content.small-modal button[type="submit"]{
+        width: 100%;
+    }
+}
+
+/* resize handle */
+.resize-handle {
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    background: transparent;
+    border-right: 3px solid rgba(0,0,0,0.6);
+    border-bottom: 3px solid rgba(0,0,0,0.6);
+    cursor: se-resize;
+    z-index: 205;
+    touch-action: none;
+}
+
+/* ensure the close button inside header visually matches previous .close */
+.modal-header .close {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* ensure history list uses modal-body area */
+#history-list {
+    list-style: none;
+    padding: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+#history-list li {
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+    font-size: 1rem;
+    color: #222;
+    word-break: break-word;
+}
+
+#history-list li:last-child {
+    border-bottom: none;
+}
+
+/* Login / Register form UI copied from Downloads style.css */
+.close {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close:hover {
+    color: #000;
+}
+
+#register-form input,
+#login-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #000000;
+    box-sizing: border-box;
+}
+
+#register-form button,
+#login-form button {
+    width: 100%;
+    padding: 10px;
+    background: rgb(100, 216, 255);
+    border: 2px solid #000;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#register-form button:hover,
+#login-form button:hover {
+    background: rgb(123, 222, 255);
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 600px){
+    .container{
+        margin: 0 10px;
+        padding: 0 5px;
+    }
+
+    .to-doapp{
+        padding: 1rem;
+        gap: 15px;
+        max-width: 100vw;
+        border-radius: 10px;
+    }
+
+    #numbers{
+        width: 50px;
+        height: 50px;
+        font-size: 0.9rem;
+    }
+
+    .input-area input{
+        font-size: 0.95rem;
+        padding: 8px 10px;
+    }
+
+    .input-area button{
+        font-size: 1rem;
+        padding: 8px 8px;
+        margin-left: 5px;
+    }
+
+    .empty-image {
+        width: 70px;
+        margin: 15px auto 0 auto;
+    }
+
+    #task-list li{
+        font-size: 1rem;
+        padding: 6px 8px;
+        border-radius: 20px;
+    }
+
+    .task-buttons button {
+        width: 24px;
+        height: 24px;
+        font-size: 0.7rem;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 10px;
+    }
+
+    .nav-logo {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 16px; /* more vertical spacing for stacked nav on mobile */
+        width: 100%;
+        padding-left: 0;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links li a, #welcome-message {
+        font-size: 1rem;
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 2px 0;
+    }
+
+    .modal-content {
+        width: 95%;
+        max-width: 95vw;
+    }
+}
